@@ -1,0 +1,74 @@
+
+/* assets/css/styles.css */
+:root{
+  --primary: #0d6efd;
+  --muted: #6c757d;
+  --card-shadow: 0 8px 24px rgba(13,110,253,0.06);
+  --radius: 14px;
+  --glass: rgba(255,255,255,0.65);
+}
+
+body {
+  font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  background: linear-gradient(135deg, #a8e6cf 0%, #dcedc8 50%, #f8f8f8 100%) ; 
+  color: #111827;
+}
+
+.navbar-custom {
+  background: linear-gradient(135deg, #a8e6cf 0%, #dcedc8 50%, #f8f8f8 100%);
+  border-radius: 12px;
+  padding: .5rem 1rem;
+  box-shadow: var(--card-shadow);
+  margin-bottom: 1.25rem;
+}
+
+.card.product {
+  border: none;
+  border-radius: var(--radius);
+  box-shadow: var(--card-shadow);
+  transition: transform .18s ease, box-shadow .18s ease;
+}
+.card.product:hover { transform: translateY(-6px); box-shadow: 0 18px 40px rgba(2,6,23,0.08); }
+
+.price {
+  font-weight: 700;
+  color: var(--primary);
+  font-size: 1.05rem;
+}
+
+.badge-cart {
+  background: linear-gradient(90deg,#ff7a18,#af002d);
+  color: white;
+  font-weight: 600;
+  font-size: .8rem;
+  border-radius: 999px;
+  padding: .25rem .5rem;
+}
+
+.btn-primary, .btn-success {
+  border-radius: 10px;
+  padding: .5rem .9rem;
+}
+
+.footer-small {
+  font-size: .85rem;
+  color: var(--muted);
+  margin-top: 2rem;
+  text-align: center;
+}
+
+/* responsive tweaks */
+@media (max-width: 576px){
+  .card.product { margin-bottom: 1rem; }
+}
+
+/* small utility */
+.muted { color: var(--muted); }
+
+.product-img {
+    width: 100%;
+    height: 200px;        /* bebas ubah */
+    object-fit: contain;  /* agar tidak terpotong */
+    background: #fff;
+    padding: 10px;        /* opsional biar ada jarak */
+}

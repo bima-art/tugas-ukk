@@ -1,0 +1,38 @@
+CREATE DATABASE IF NOT EXISTS bims_kasir CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci;
+USE bims_kasir;
+
+CREATE TABLE IF NOT EXISTS users (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  name VARCHAR(150) NOT NULL,
+  email VARCHAR(150) NOT NULL UNIQUE,
+  password VARCHAR(255) NOT NULL,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE IF NOT EXISTS products (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  name VARCHAR(150) NOT NULL,
+  price DECIMAL(12,2) NOT NULL,
+  stock INT NOT NULL DEFAULT 0,
+  sku VARCHAR(50) DEFAULT NULL,
+  description TEXT DEFAULT NULL
+);
+
+CREATE TABLE IF NOT EXISTS transactions (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  total DECIMAL(12,2) NOT NULL,
+  user_id INT NULL,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  FOREIGN KEY (user_id) REFERENCES users(id)
+);
+
+CREATE TABLE IF NOT EXISTS transaction_items (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  transaction_id INT NOT NULL,
+  product_id INT NOT NULL,
+  qty INT NOT NULL,
+  price DECIMAL(12,2) NOT NULL,
+  FOREIGN KEY (transaction_id) REFERENCES transactions(id),
+);
+
+-- contoh data produk
